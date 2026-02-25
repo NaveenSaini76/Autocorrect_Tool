@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Autocorrect Tool ✨</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+    <!-- ============ Animated Background Particles ============ -->
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- ============ Main Container ============ -->
+    <div class="container py-4">
+        <!-- Header -->
+        <header class="text-center mb-4 fade-in">
+            <h1 class="main-title">AI Autocorrect Tool <span class="sparkle">✨</span></h1>
+            <p class="subtitle">Enhance your text with AI-powered grammar &amp; spelling correction</p>
+        </header>
+
+        <!-- ============ Glass Card ============ -->
+        <div class="glass-card rgb-border fade-in" style="animation-delay:.15s">
+
+            <!-- Input Section -->
+            <div class="mb-4">
+                <label for="inputText" class="form-label fw-semibold">
+                    <i class="bi bi-pencil-square me-1"></i> Enter Your Text
+                </label>
+                <textarea
+                    id="inputText"
+                    class="form-control custom-textarea"
+                    rows="7"
+                    placeholder="Type or paste your text here…"
+                ></textarea>
+                <div class="char-count mt-1 text-end">
+                    <span id="charCount">0</span> characters
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+                <button id="btnCorrect" class="btn neon-btn neon-primary" onclick="correctText()">
+                    <i class="bi bi-magic me-1"></i> Correct Text
+                </button>
+                <button id="btnClear" class="btn neon-btn neon-danger" onclick="clearAll()">
+                    <i class="bi bi-trash3 me-1"></i> Clear
+                </button>
+                <button id="btnCopy" class="btn neon-btn neon-success" onclick="copyText()" disabled>
+                    <i class="bi bi-clipboard me-1"></i> Copy
+                </button>
+                <button id="btnDownload" class="btn neon-btn neon-info" onclick="downloadText()" disabled>
+                    <i class="bi bi-download me-1"></i> Download
+                </button>
+                <button id="btnSpeak" class="btn neon-btn neon-warning" onclick="speakText()" disabled>
+                    <i class="bi bi-volume-up me-1"></i> Listen
+                </button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loader" class="text-center d-none mb-4">
+                <div class="spinner"></div>
+                <p class="loading-text mt-2">Analyzing &amp; correcting your text…</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMsg" class="alert alert-danger d-none" role="alert"></div>
+
+            <!-- ============ Results Section ============ -->
+            <div id="resultsSection" class="d-none results-section fade-in">
+                <hr class="divider" />
+
+                <!-- Stats -->
+                <div class="stats-bar d-flex flex-wrap gap-3 justify-content-center mb-4">
+                    <div class="stat-chip">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <span id="numCorrections">0</span> corrections
+                    </div>
+                    <div class="stat-chip">
+                        <i class="bi bi-clock-fill text-info"></i>
+                        <span id="timeTaken">0</span>s
+                    </div>
+                </div>
+
+                <!-- Corrected Text -->
+                <div class="mb-4">
+                    <h5 class="section-heading"><i class="bi bi-patch-check me-1"></i> Corrected Text</h5>
+                    <div id="correctedText" class="result-box"></div>
+                </div>
+
+                <!-- Side-by-Side Comparison -->
+                <div class="mb-4">
+                    <h5 class="section-heading"><i class="bi bi-layout-split me-1"></i> Changes Highlighted</h5>
+                    <div id="diffView" class="result-box diff-box"></div>
+                </div>
+
+                <!-- Individual Changes Table -->
+                <div id="changesTableWrap" class="mb-3 d-none">
+                    <h5 class="section-heading"><i class="bi bi-list-check me-1"></i> Detailed Changes</h5>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle rounded-3 overflow-hidden">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Original</th>
+                                    <th>Corrected</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="changesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- /resultsSection -->
+        </div>
+        <!-- /glass-card -->
+
+        <!-- Footer -->
+        <footer class="text-center mt-4 fade-in" style="animation-delay:.3s">
+            <p class="footer-text">Built with <span class="text-danger">&hearts;</span> using Flask &amp; TextBlob &amp; LanguageTool</p>
+        </footer>
+    </div>
+    <!-- /container -->
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Script -->
+    <script src="/static/script.js"></script>
+</body>
+</html>

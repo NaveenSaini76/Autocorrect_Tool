@@ -1,0 +1,6 @@
+# AI Autocorrect Web Application - Dependencies
+# Install with:  pip install -r requirements.txt
+
+Flask==3.0.0
+textblob==0.18.0
+language-tool-python==2.8
